@@ -167,13 +167,14 @@ namespace VPNControl
             {
                 Logger.log("exec_vpn vpn_open = false, sending connect params to vpncli input stream");
 
-                String realName = srvName.Length > 2 ? srvName[2] : vpnserver;
+                String realName = srvName.Length > 2 ? srvName[srvName.Length-1] : vpnserver;
                 notifyIcon1.Text = connecting_tooltip + realName;
 
                 Send(process,"connect " + vpnHost);
                 Send(process,srvName[1]);
                 Send(process,username != null && username.Length != 0 ? username : "");
                 Send(process,password);
+                if(srvName.Length > 3) Send(process, srvName[2]);
                 Send(process,otp.GetCode().ToString("000000"));
                 Send(process,"");
 
@@ -201,7 +202,7 @@ namespace VPNControl
                 //Set icon to 'Connected' state
                 notifyIcon1.Icon = Properties.Resources.vpn_open;
                 String[] srvName = SplitServerName(current_server);
-                String realName = srvName.Length > 2 ? srvName[2] : current_server;
+                String realName = srvName.Length > 2 ? srvName[srvName.Length-1] : current_server;
                 notifyIcon1.Text = realName;
                 vpn_open = true;
                 smon.Resume();
@@ -278,7 +279,7 @@ namespace VPNControl
                 {
                     String[] splitValue = SplitServerName(k.Value);
 
-                    ToolStripMenuItem item = new ToolStripMenuItem(splitValue.Length > 2 ? splitValue[2] : k.Value);
+                    ToolStripMenuItem item = new ToolStripMenuItem(splitValue.Length > 2 ? splitValue[splitValue.Length-1] : k.Value);
                     item.Name = k.Value;
 
                     item.Click += item_Click;
