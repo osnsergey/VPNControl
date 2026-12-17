@@ -57,12 +57,12 @@ namespace VPNControl
             if (listener_ == null) return;
 
             ProcessExecutor process = new ProcessExecutor();
-            process.Run("vpncli.exe", "status");
+            process.Run("vpncli.exe", "state");
 
-            if (process.output.Contains("state: Connected"))
+            if (process.output.Contains("state: Connected") || process.output.Contains("state: Подключено"))
                 listener_.OnConnected();
             else
-            if (process.output.Contains("state: Disconnected"))
+            if (process.output.Contains("state: Disconnected") || process.output.Contains("state: Отключено"))
                 listener_.OnDisconnected();
         }
     }
